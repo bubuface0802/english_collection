@@ -9,7 +9,7 @@ Read `ignore.md` from the project root before collecting candidates.
 Rules:
 - if a word appears in `ignore.md`, skip it
 - if an expression appears in `ignore.md`, skip that full expression
-- ignored items do not appear in the pending preview
+- ignored items do not appear in the confirmation flow
 - `ignore.md` takes precedence over the normal value judgment rules below
 
 Default behavior:
@@ -143,16 +143,6 @@ Recommended structure:
   - `Example: ... (Lx)`
 
 If the pattern already exists, append the new lesson sentence under that existing pattern.
-
-## Reassignment behavior
-If the user rejects the proposed category for a word:
-- `discard`: drop it from the pending update entirely
-- `new-category`: create the requested category and place the word there
-- `existing-category`: move the pending word into another category already present in `nce2.md`
-
-This reassignment changes only the current pending update. Do not move older entries unless the user explicitly asks for file cleanup.
-
-If the user chooses `existing-category`, ask for the target `Category name` and add the pending content into that category's matching location.
 
 ## Example selection
 Choose one typical sentence per meaning or expression by default.

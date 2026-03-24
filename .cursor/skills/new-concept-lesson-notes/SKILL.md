@@ -16,12 +16,19 @@ Also read `ignore.md` from the project root. Any word or expression listed there
 
 ## Required workflow
 1. Read the lesson text from the user.
-2. Read `nce2.md` from the project root. If it does not exist, create it with the default structure in this skill after user confirmation.
-3. Read `ignore.md` from the project root. If it does not exist, treat the ignore list as empty unless the user wants to create it.
-4. Identify the lesson number and format it as `(Lx)`. If the lesson number is missing, ask before writing.
-5. Extract candidate knowledge points from the lesson.
-6. Remove any candidate word or expression that appears in `ignore.md`.
-7. Classify the remaining candidates with these hierarchies:
+2. Clean and normalize the lesson text before extracting anything.
+   - preserve the lesson title if one is provided
+   - fix obvious garbled characters when the intended text is clear
+   - fix obvious punctuation errors
+   - fix obvious spacing or line-break problems
+   - normalize the text into a readable title, sentences, and paragraphs
+   - preserve the original meaning and do not invent new content
+3. Read `nce2.md` from the project root. If it does not exist, create it with the default structure in this skill after user confirmation.
+4. Read `ignore.md` from the project root. If it does not exist, treat the ignore list as empty unless the user wants to create it.
+5. Identify the lesson number and format it as `(Lx)`. If the lesson number is missing, ask before writing.
+6. Extract candidate knowledge points from the cleaned lesson text.
+7. Remove any candidate word or expression that appears in `ignore.md`.
+8. Classify the remaining candidates with these hierarchies:
    - default hierarchy:
      - `part of speech`
      - `word`
@@ -34,13 +41,10 @@ Also read `ignore.md` from the project root. Any word or expression listed there
    - special hierarchy for `Typical Sentence Patterns`:
      - `pattern`
      - `example sentence (Lx)`
-8. Compare the candidates against existing content in `nce2.md`.
-9. Show a batch preview of all proposed additions or extensions before editing any file.
-10. If the user rejects any proposed word placement, ask how to handle it:
-   - discard the word
-   - add it to a new category
-   - add it to another existing category
-11. Only after confirmation, merge the approved changes into `nce2.md`.
+9. Compare the candidates against existing content in `nce2.md`.
+10. Print the cleaned lesson title and cleaned lesson text in the chat window and directly highlight the extracted words, expressions, phrases, and sentence patterns inside that text.
+11. Ask the user whether there are any additional items they also want to extract.
+12. After the user finishes reviewing the cleaned text, the extracted items, and any user-added items, write the approved combined result into `nce2.md` in one update.
 
 ## Extraction priorities
 Prioritize these parts of speech:
@@ -108,27 +112,22 @@ In that section:
 If a pattern already exists in `nce2.md`, add the new lesson sentence under that existing pattern instead of creating a duplicate pattern entry.
 
 ## Confirmation rules
-Before writing, present the proposed changes as a batch.
+Before writing, first print the cleaned lesson text in the chat window.
 
-Use this structure:
-- `new category`: a new part-of-speech section that does not yet exist
-- `new word`: a new word under an existing category
-- `new meaning`: a new meaning under an existing word
-- `new near-synonym group`: a new meaning group under `Near-Synonyms Or Phrases`
-- `new expression`: a new expression under an existing near-synonym group
-- `new sentence pattern`: a new pattern under `Typical Sentence Patterns`
-- `new example`: a better or additional example under an existing meaning or existing expression
+Then show the cleaned lesson text with the extracted items directly highlighted inside it.
 
-Do not show ignored items in the batch preview. They should be silently skipped because `ignore.md` already acts as a manual exclusion list.
+Do not show ignored items in the confirmation flow. They should be silently skipped because `ignore.md` already acts as a manual exclusion list.
 
-If the user rejects a word's proposed placement, ask for one of these actions:
-- `discard`
-- `new-category`
-- `existing-category`
+After showing the cleaned lesson text with the extracted items directly highlighted inside it, ask the user whether there are any additional items they want to extract.
 
-If the user chooses `new-category`, ask for the target category name.
+Use this interaction style:
+- print the cleaned lesson text first
+- directly highlight the extracted words, expressions, phrases, and sentence patterns inside the printed lesson text
+- ask whether the user wants to add any missing items
+- include the user-added items together with the extracted items
+- then write the approved combined result into `nce2.md`
 
-If the user chooses `existing-category`, ask the user for the target `Category name`, preferably from the categories that already exist in `nce2.md`, and then add the pending content to the matching location for this update.
+Do not require a separate category-by-category confirmation step. If the user wants to fine-tune a specific item later, they can edit `nce2.md` directly after the generated content is written.
 
 ## Merge rules
 When updating `nce2.md`:
