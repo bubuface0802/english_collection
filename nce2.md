@@ -58,6 +58,38 @@
 - **think**
   - Meaning: have an idea or opinion in your mind
     - Example: "What a day!" I thought. (L2)
+  - Meaning: think about something
+    - Example: Every day I thought about postcards. (L3)
+- **send**
+  - Meaning: mail or give something to someone
+    - Example: My holidays passed quickly, but I did not send cards to my friends. (L3)
+- **spoil**
+  - Meaning: make something less enjoyable
+    - Example: Postcards always spoil my holidays. (L3)
+- **visit**
+  - Meaning: go to see a place
+    - Example: I visited museums and sat in public gardens. (L3)
+- **teach**
+  - Meaning: give someone knowledge or skill
+    - Example: A friendly waiter taught me a few words of Italian. (L3)
+- **lend**
+  - Meaning: give something to someone for a short time
+    - Example: Then he lent me a book. (L3)
+- **understand**
+  - Meaning: know the meaning of something
+    - Example: I did not understand a word. (L3)
+- **pass**
+  - Meaning: go by, especially of time
+    - Example: My holidays passed quickly. (L3)
+- **make**
+  - Meaning: decide on something
+    - Example: On the last day I made a big decision. (L3)
+- **buy**
+  - Meaning: get something by paying money for it
+    - Example: I got up early and bought thirty-seven cards. (L3)
+- **spend**
+  - Meaning: use time doing something or being somewhere
+    - Example: I spent the whole day in my room. (L3)
 
 ## Adjectives
 - **angry**
@@ -79,6 +111,15 @@
 - **late**
   - Meaning: after the usual or expected time
     - Example: Do you always get up so late? (L2)
+- **public**
+  - Meaning: open for everyone to use or visit
+    - Example: I visited museums and sat in public gardens. (L3)
+- **whole**
+  - Meaning: complete; all of something
+    - Example: I spent the whole day in my room. (L3)
+- **single**
+  - Meaning: only one
+    - Example: I did not write a single card! (L3)
 
 ## Prepositions
 - **behind**
@@ -113,9 +154,15 @@
 - Meaning: not someone else's concern
   - Expression: **none of your business**
     - Example: "It's none of your business," the young man said rudely. (L1)
-- Meaning: expression of surprise
-  - Expression: **dear me**
-    - Example: "Dear me," she said. (L2)
+- Meaning: a small quantity
+  - Expression: **a few**
+    - Example: A friendly waiter taught me a few words of Italian. (L3)
+- Meaning: kind and pleasant
+  - Expression: **friendly**
+    - Example: A friendly waiter taught me a few words of Italian. (L3)
+- Meaning: fast
+  - Expression: **quick**
+    - Example: My holidays passed quickly. (L3)
 
 ## Typical Sentence Patterns
 - **I can't hear a word!**
@@ -124,3 +171,5 @@
   - Example: They did not pay any attention. (L1)
 - **What a + noun!**
   - Example: "What a day!" I thought. (L2)
+- **spend + time + in + place**
+  - Example: I spent the whole day in my room. (L3)

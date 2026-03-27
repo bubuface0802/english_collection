@@ -7,3 +7,6 @@ nice
 interesting
 come
 train
+card
+waiter
+museum
