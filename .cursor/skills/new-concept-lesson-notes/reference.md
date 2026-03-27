@@ -9,8 +9,17 @@ Read `ignore.md` from the project root before collecting candidates.
 Rules:
 - if a word appears in `ignore.md`, skip it
 - if an expression appears in `ignore.md`, skip that full expression
-- ignored items do not appear in the confirmation flow
+- ignored items do not appear in the display step
 - `ignore.md` takes precedence over the normal value judgment rules below
+
+## Preferred list
+Read `preferred.md` from the project root before collecting candidates.
+
+Rules:
+- if a word appears in `preferred.md`, raise its collection priority
+- if an expression appears in `preferred.md`, raise its collection priority
+- preferred items should not be overlooked lightly when they appear in the lesson
+- `preferred.md` increases priority but does not force collection of something that clearly does not belong to the lesson text
 
 Default behavior:
 - keep high-value verbs, even if the base word is simple
@@ -30,11 +39,14 @@ Default exclusions:
 ## Good candidates
 - `go` with different destination patterns or meanings
 - `take` with object patterns and useful phrases
+- `get` with clearly different senses in the lesson
+- `have` with clearly different meanings or patterns in the lesson
 - `during` when it signals a useful time relation
 - `late` when it appears in a memorable context
 - `while` when it functions as a meaningful conjunction
 - `lots of` and `a great many of` when they can be grouped by similar meaning
 - `so...that` and `not only...but also` when they appear as reusable sentence patterns
+- useful words from the lesson's opening question
 
 ## Weak candidates
 - `I`
@@ -89,6 +101,15 @@ For verbs:
 - merge different tenses into one entry when the meaning is the same
 - do not split entries just because the lesson uses `go`, `went`, or `has gone`
 - if a verb phrase appears, attach the example to the relevant verb meaning instead of creating a separate phrase branch
+- pay extra attention to high-frequency verbs such as `get`, `take`, `go`, and `have`
+- when those verbs appear with clearly different meanings or patterns, record those meanings separately
+- if one of those verbs also appears in `preferred.md`, treat it as especially important not to miss
+
+## Opening question handling
+If the lesson begins with a question:
+- include that question in the extraction scope
+- collect useful words from it using the same filtering standards as the main lesson text
+- do not skip a word just because it appears in the opening question rather than the main body
 
 ## Noun handling
 For nouns:
@@ -105,6 +126,7 @@ For adjectives:
 ## Adverb handling
 For adverbs:
 - if the adverb is clearly formed from an adjective with `-ly`, keep it with the adjective by default
+- if the related adjective entry does not exist yet, create a new adjective entry by removing the `-ly` suffix when that base form is clear
 - only keep it in `Adverbs` when the user explicitly wants it there or the context strongly requires independent treatment
 - pay special attention to interrogative adverb usage at sentence openings, especially `when` and `how`
 
@@ -126,8 +148,8 @@ Use `Near-Synonyms Or Phrases` for expressions grouped by the same or a similar 
 
 Recommended structure:
 - `Meaning: [shared meaning]`
-  - `Expression: [expression 1]`
-  - `Expression: [expression 2]`
+  - `Expression: **[expression 1]**`
+  - `Expression: **[expression 2]**`
 
 Expressions in this section may come from different lessons. If a new lesson introduces an expression whose meaning matches or is close enough to an existing group, add it to that existing group instead of creating a duplicate one.
 
@@ -156,6 +178,17 @@ A good example sentence should be:
 Always append the lesson label, for example:
 - `Example: He went back to the hotel. (L2)`
 
+## Display step
+When showing the cleaned lesson in the chat window:
+- print the cleaned title and cleaned text only once, with extracted items already highlighted inside that same text
+- highlight extracted items directly inside the printed lesson text
+- prefer actual colored inline highlighting with strong contrast
+- if the chat renderer supports it, prefer explicit inline HTML highlighting such as `<span style="background-color:#ffcc80;color:#111;padding:0 2px;">word</span>`
+- if colored inline highlighting does not render reliably, fall back to a clearly visible non-color marker style inside the text
+- prefer a highlighting style that stays readable on a dark theme
+- write the collected result into `nce2.md` immediately after showing the highlighted text
+- do not wait for user confirmation before writing
+
 ## Merge style
 When adding to `nce2.md`:
 - keep existing entries
@@ -166,3 +199,5 @@ When adding to `nce2.md`:
 - keep `Near-Synonyms Or Phrases` as a top-level section rather than mixing it into a part-of-speech category
 - keep `Typical Sentence Patterns` as a top-level section rather than mixing it into a part-of-speech category
 - do not add anything that appears in `ignore.md`
+- give higher collection priority to anything that appears in `preferred.md`
+- keep `nce2.md` free of instructional notes, rule explanations, and file-purpose descriptions

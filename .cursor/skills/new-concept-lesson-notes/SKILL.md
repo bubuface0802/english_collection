@@ -1,6 +1,6 @@
 ---
 name: new-concept-lesson-notes
-description: Build and maintain a cumulative New Concept English 2 vocabulary notebook in `nce2.md`. Use when the user provides a lesson text and wants knowledge points grouped mainly by part of speech, then by word, then by meaning, with example sentences labeled by lesson such as `(L2)`, plus special top-level sections for near-synonyms or phrases grouped by similar meaning and for typical sentence patterns such as `so...that` or `not only...but also`, and wants confirmation before writing.
+description: Build and maintain a cumulative New Concept English 2 vocabulary notebook in `nce2.md`. Use when the user provides a lesson text and wants knowledge points grouped mainly by part of speech, then by word, then by meaning, with example sentences labeled by lesson such as `(L2)`, plus special top-level sections for near-synonyms or phrases grouped by similar meaning and for typical sentence patterns such as `so...that` or `not only...but also`, while showing the cleaned text with highlighted extractions before writing the result.
 ---
 
 # New Concept Lesson Notes
@@ -10,9 +10,11 @@ Use this skill when the user wants to add one New Concept English 2 lesson into 
 
 The target file is both:
 - the input knowledge base for existing categories and entries
-- the output file to update after the user confirms changes
+- the output file to update after the extracted result is generated
 
 Also read `ignore.md` from the project root. Any word or expression listed there should be skipped from collection.
+
+Also read `preferred.md` from the project root. Any word or expression listed there should be treated as a preferred collection target and should be collected with higher priority when it appears in the lesson.
 
 ## Required workflow
 1. Read the lesson text from the user.
@@ -25,10 +27,12 @@ Also read `ignore.md` from the project root. Any word or expression listed there
    - preserve the original meaning and do not invent new content
 3. Read `nce2.md` from the project root. If it does not exist, create it with the default structure in this skill after user confirmation.
 4. Read `ignore.md` from the project root. If it does not exist, treat the ignore list as empty unless the user wants to create it.
-5. Identify the lesson number and format it as `(Lx)`. If the lesson number is missing, ask before writing.
-6. Extract candidate knowledge points from the cleaned lesson text.
-7. Remove any candidate word or expression that appears in `ignore.md`.
-8. Classify the remaining candidates with these hierarchies:
+5. Read `preferred.md` from the project root. If it does not exist, treat the preferred list as empty unless the user wants to create it.
+6. Identify the lesson number and format it as `(Lx)`. If the lesson number is missing, ask before writing.
+7. Extract candidate knowledge points from the cleaned lesson text.
+8. Remove any candidate word or expression that appears in `ignore.md`.
+9. Raise the collection priority of any candidate word or expression that appears in `preferred.md`.
+10. Classify the remaining candidates with these hierarchies:
    - default hierarchy:
      - `part of speech`
      - `word`
@@ -41,10 +45,9 @@ Also read `ignore.md` from the project root. Any word or expression listed there
    - special hierarchy for `Typical Sentence Patterns`:
      - `pattern`
      - `example sentence (Lx)`
-9. Compare the candidates against existing content in `nce2.md`.
-10. Print the cleaned lesson title and cleaned lesson text in the chat window and directly highlight the extracted words, expressions, phrases, and sentence patterns inside that text.
-11. Ask the user whether there are any additional items they also want to extract.
-12. After the user finishes reviewing the cleaned text, the extracted items, and any user-added items, write the approved combined result into `nce2.md` in one update.
+11. Compare the candidates against existing content in `nce2.md`.
+12. Print the cleaned lesson title and cleaned lesson text in the chat window once, and directly highlight the extracted words, expressions, phrases, and sentence patterns inside that text.
+13. Write the collected words, expressions, phrases, and sentence patterns into `nce2.md` immediately after showing the highlighted cleaned text.
 
 ## Extraction priorities
 Prioritize these parts of speech:
@@ -60,6 +63,12 @@ Also collect useful entries for the special top-level section `Near-Synonyms Or 
 Also collect useful entries for the special top-level section `Typical Sentence Patterns` when the lesson contains memorable structures such as `so...that`, `not only...but also`, and similar learnable patterns.
 
 Keep simple but high-value verbs such as `go`, `take`, `get`, `come`, `make`, `give`, `put` when the lesson shows a useful meaning or phrase.
+
+Pay special attention to high-frequency verbs such as `get`, `take`, `go`, and `have`. Collect their uses under different meanings when the lesson shows clearly different senses or patterns.
+
+Also pay attention to useful words that appear in the opening question of a lesson. Do not skip them just because they appear in the introductory question rather than the main body text.
+
+If a word or expression appears in `preferred.md`, treat it as a high-priority collection target. Do not overlook it lightly when it appears in the lesson.
 
 Filter out items that are too basic for this learner level, especially:
 - pronouns like `I`, `you`, `he`, `she`, `it`
@@ -79,12 +88,16 @@ Apply these special rules:
 - if the same verb has the same meaning across different tenses, keep them under one meaning instead of splitting by tense
 - if a verb phrase appears, do not make it a separate class or a separate top-level subentry under the verb just because it is a phrase
 - instead, place that example under the verb meaning it supports
+- for high-frequency verbs such as `get`, `take`, `go`, and `have`, actively look for distinct meanings and record them separately when the lesson supports that distinction
+- if a word or expression appears in `preferred.md`, give it a higher collection priority than ordinary candidates at the same difficulty level
 - if the same noun appears in singular and plural forms, treat them as one noun entry
 - if the same adjective appears in base, comparative, and superlative forms, treat them as one adjective entry
 - still collect `more` and `most` separately when they have useful independent usage in the lesson
-- if an adverb is formed from an adjective with `-ly`, do not place it in `Adverbs` by default; keep it with the related adjective entry
+- if an adverb is a regular `-ly` form of an adjective, do not place it in `Adverbs` by default; keep it with the related adjective entry
+- if the related adjective entry does not exist yet, create a new adjective entry by removing the `-ly` suffix when that base form is clear
 - pay special attention to interrogative adverb usage at the start of a sentence, such as `when`, `how`, and `what`, when they are useful for learning
 - collect more complex conjunctions such as `when`, `while`, `as`, and `since`
+- include useful words from the lesson's opening question in the extraction scope
 
 ## Near-synonyms or phrases rules
 Use the special top-level category `Near-Synonyms Or Phrases` for expressions such as `lots of` and `a great many of` when their meanings are close enough to study together.
@@ -112,26 +125,31 @@ In that section:
 If a pattern already exists in `nce2.md`, add the new lesson sentence under that existing pattern instead of creating a duplicate pattern entry.
 
 ## Confirmation rules
-Before writing, first print the cleaned lesson text in the chat window.
+Before writing, print the cleaned lesson title and cleaned lesson text once in the chat window.
 
-Then show the cleaned lesson text with the extracted items directly highlighted inside it.
+Do not print one plain copy and then a second highlighted copy. Show only one cleaned version, with the extracted items already highlighted inside it.
 
-Do not show ignored items in the confirmation flow. They should be silently skipped because `ignore.md` already acts as a manual exclusion list.
+Do not show ignored items in the display step. They should be silently skipped because `ignore.md` already acts as a manual exclusion list.
 
-After showing the cleaned lesson text with the extracted items directly highlighted inside it, ask the user whether there are any additional items they want to extract.
+If highlighted items come from `preferred.md`, be especially careful not to omit them from the highlighted display or the written result.
+
+After showing the cleaned lesson text with the extracted items directly highlighted inside it, write those collected items into `nce2.md` immediately.
 
 Use this interaction style:
-- print the cleaned lesson text first
-- directly highlight the extracted words, expressions, phrases, and sentence patterns inside the printed lesson text
-- ask whether the user wants to add any missing items
-- include the user-added items together with the extracted items
-- then write the approved combined result into `nce2.md`
+- print the cleaned lesson title and cleaned lesson text once, with the extracted words, expressions, phrases, and sentence patterns already highlighted inside that same text
+- prefer actual colored inline highlighting with strong contrast
+- if the chat renderer supports it, prefer explicit inline HTML highlighting such as `<span style="background-color:#ffcc80;color:#111;padding:0 2px;">word</span>`
+- if colored inline highlighting does not render reliably, fall back to a clearly visible non-color marker style inside the text
+- prefer a highlighting style that remains readable on a dark theme
+- then write the collected result into `nce2.md` immediately after showing that highlighted text
 
-Do not require a separate category-by-category confirmation step. If the user wants to fine-tune a specific item later, they can edit `nce2.md` directly after the generated content is written.
+Do not rely on plain `**bold**` text alone as the first-choice highlighting method. Use it only as part of a fallback style if color rendering is unavailable.
+
+Do not wait for user confirmation before writing the extracted result into `nce2.md`. If the user wants to fine-tune a specific item later, they can edit `nce2.md` directly after the generated content is written.
 
 ## Merge rules
 When updating `nce2.md`:
-- preserve the existing file structure and wording style where possible
+- preserve the existing collection structure and wording style where possible
 - append new categories only when approved
 - add new words under the correct category
 - add new meanings under the existing word instead of duplicating the word
@@ -139,13 +157,16 @@ When updating `nce2.md`:
 - merge singular and plural noun forms into one noun entry
 - merge adjective base, comparative, and superlative forms into one adjective entry
 - allow `more` and `most` to appear as separate entries when they carry useful independent usage
-- add `-ly` adverbs to the related adjective entry when that rule applies
+- add regular `-ly` adverbs to the related adjective entry when that rule applies
+- if the related adjective entry is missing, create a new adjective entry using the base form without `-ly` when that base form is clear
 - add useful near-synonym expressions to `Near-Synonyms Or Phrases` under the correct similar-meaning group
 - add useful structures to `Typical Sentence Patterns` under the correct pattern heading
 - add a new example only if it is not a duplicate of an existing one
 - keep lesson labels in the format `(Lx)`
 
 If the current lesson adds a better example to an existing meaning, append it rather than overwriting earlier lessons unless the user explicitly asks for cleanup.
+
+Write only collected vocabulary, phrase, and pattern content into `nce2.md`. Do not write collection rules, file-purpose notes, merge rules, or other instructional text into that file.
 
 ## Markdown format
 Use this hierarchy in `nce2.md`:
@@ -172,9 +193,9 @@ Use this hierarchy in `nce2.md`:
 
 ## Near-Synonyms Or Phrases
 - Meaning: a large quantity
-  - Expression: lots of
+  - Expression: **lots of**
     - Example: There were lots of people in the street. (L5)
-  - Expression: a great many of
+  - Expression: **a great many of**
     - Example: A great many of them were waiting outside. (L6)
 
 ## Typical Sentence Patterns
@@ -198,9 +219,11 @@ Preferred category order:
 ## Writing behavior
 - Edit the project root file `nce2.md`.
 - Read the project root file `ignore.md` before proposing updates.
+- Read the project root file `preferred.md` before proposing updates.
 - Do not create a second vocabulary file unless the user explicitly asks.
 - Keep the file readable for repeated long-term accumulation.
 - Use concise labels like `Meaning:` and `Expression:`.
+- Keep `nce2.md` as a pure results file. Do not add explanatory notes or collection rules there.
 
 ## When information is missing
 Ask the user before writing if any of these are missing:
@@ -209,6 +232,8 @@ Ask the user before writing if any of these are missing:
 - the intended target file when the project uses something other than `nce2.md`
 
 If `ignore.md` is missing, you may proceed with an empty ignore list unless the user wants to create or edit it first.
+
+If `preferred.md` is missing, you may proceed with an empty preferred list unless the user wants to create or edit it first.
 
 ## Additional resources
 - For edge cases and filtering rules, see [reference.md](reference.md)

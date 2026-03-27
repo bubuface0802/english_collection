@@ -4,3 +4,4 @@
 # Anything listed here should be skipped during collection.
 
 nice
+interesting
