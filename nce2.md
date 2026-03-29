@@ -4,6 +4,8 @@
 - **go**
   - Meaning: go to a place
     - Example: Last week I went to the theatre. (L1)
+  - Meaning: travel to a destination
+    - Example: He has just bought an Australian car and has gone to Alice Springs. (L4)
 - **have**
   - Meaning: possess or have something available
     - Example: I had a very good seat. (L1)
@@ -69,6 +71,7 @@
 - **visit**
   - Meaning: go to see a place
     - Example: I visited museums and sat in public gardens. (L3)
+    - Example: He has already visited a great number of different places in Australia. (L4)
 - **teach**
   - Meaning: give someone knowledge or skill
     - Example: A friendly waiter taught me a few words of Italian. (L3)
@@ -90,6 +93,15 @@
 - **spend**
   - Meaning: use time doing something or being somewhere
     - Example: I spent the whole day in my room. (L3)
+- **receive**
+  - Meaning: get something that has been sent to you
+    - Example: I have just received a letter from my brother, Tim. (L4)
+- **fly**
+  - Meaning: travel by plane
+    - Example: From there, he will fly to Perth. (L4)
+- **find**
+  - Meaning: feel or discover something to be a certain way
+    - Example: He is finding this trip very exciting. (L4)
 
 ## Adjectives
 - **angry**
@@ -133,6 +145,12 @@
     - Example: "I've just arrived by train," she said. (L2)
 
 ## Adverbs
+- **abroad**
+  - Meaning: in or to a foreign country
+    - Example: My brother has never been abroad before. (L4)
+- **soon**
+  - Meaning: in the near future
+    - Example: He will soon visit Darwin. (L4)
 
 ## Conjunctions
 
@@ -146,8 +164,20 @@
 - **actor**
   - Meaning: a person who performs in a play
     - Example: I could not hear the actors. (L1)
+- **firm**
+  - Meaning: a business company
+    - Example: He is working for a big firm. (L4)
+- **trip**
+  - Meaning: a journey to a place and back
+    - Example: He is finding this trip very exciting. (L4)
 
 ## Near-Synonyms Or Phrases
+- Meaning: a large quantity
+  - Expression: **a great number of**
+    - Example: He has already visited a great number of different places in Australia. (L4)
+- Meaning: a business company
+  - Expression: **firm**
+    - Example: He is working for a big firm. (L4)
 - Meaning: finally
   - Expression: **in the end**
     - Example: In the end, I could not bear it. (L1)
@@ -173,3 +203,5 @@
   - Example: "What a day!" I thought. (L2)
 - **spend + time + in + place**
   - Example: I spent the whole day in my room. (L3)
+- **never...before, so...**
+  - Example: My brother has never been abroad before, so he is finding this trip very exciting. (L4)
